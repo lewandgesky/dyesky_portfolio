@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dyesky Taguenang — Ingénieur Full-Stack &amp; Pilote IT/Fiscal, Douala</title>
+  <meta name="description"
+    content="Portfolio de Dyesky Gabrel Taguenang Tadonken — Ingénieur Full-Stack (Flutter, React, Node.js) et Responsable IT & Comptabilité/Fiscalité chez PMS Conseils, Douala, Cameroun.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ============================================================
+   TOKENS
+   ============================================================ */
+    :root {
+      --ink: #0B1A23;
+      --ink-soft: #142A36;
+      --ink-line: rgba(233, 236, 234, 0.14);
+
+      --paper: #E9ECE9;
+      --paper-deep: #D9DEDA;
+      --paper-line: rgba(11, 26, 35, 0.12);
+
+      --gold: #C79A3C;
+      --gold-dim: #9C7A2F;
+      --gold-tint: #E9CE94;
+
+      --green: #4FA985;
+      --red: #C1573A;
+
+      --text-ink: #14232B;
+      --text-muted: #55666D;
+      --text-paper: #EAEDEB;
+      --text-paper-muted: #9AACAF;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --container: 1180px;
+      --gap: clamp(64px, 9vw, 128px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 56px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ============================================================
+   TYPE
+   ============================================================ */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+      color: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      display: inline-block;
+      border-radius: 1px;
+    }
+
+    section[data-theme="ink"] .eyebrow {
+      color: var(--gold-tint);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+    }
+
+    h2.section-title {
+      font-size: clamp(28px, 3.4vw, 42px);
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+
+    p.lede {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    section[data-theme="ink"] p.lede {
+      color: var(--text-paper-muted);
+    }
+
+    /* ============================================================
+   LAYOUT / SECTION RHYTHM
+   ============================================================ */
+    section {
+      padding: var(--gap) 0;
+      position: relative;
+    }
+
+    section[data-theme="ink"] {
+      background: var(--ink);
+      color: var(--text-paper);
+    }
+
+    .hairline {
+      height: 1px;
+      background: var(--paper-line);
+    }
+
+    section[data-theme="ink"]+section[data-theme="ink"] {
+      padding-top: 0;
+    }
+
+    /* subtle blueprint grid texture on paper sections */
+    section[data-theme="paper"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--paper-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+
+    /* ============================================================
+   NAV
+   ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(233, 236, 234, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav__mark {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav__mark .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+    }
+
+    .nav__links a {
+      color: var(--text-muted);
+      transition: color .15s ease;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav__links a:hover {
+      color: var(--text-ink);
+      border-color: var(--gold);
+    }
+
+    .nav__cv {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      border: 1px solid var(--ink);
+      padding: 8px 14px;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .nav__cv:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .nav__toggle {
+      display: none;
+    }
+
+    @media (max-width:760px) {
+      .nav__links {
+        display: none;
+      }
+
+      .nav__toggle {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        border: 1px solid var(--ink);
+        padding: 7px 10px;
+        background: none;
+        color: inherit;
+      }
+    }
+
+    /* ============================================================
+   HERO
+   ============================================================ */
+    .hero {
+      padding-top: clamp(48px, 8vw, 96px);
+      padding-bottom: var(--gap);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width:900px) {
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .accent {
+      color: var(--gold-dim);
+    }
+
+    .hero__lede {
+      font-size: 17.5px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+
+    .hero__ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      padding: 13px 22px;
+      border: 1px solid var(--ink);
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn--solid {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn--solid:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold-dim);
+      transform: translateY(-1px);
+    }
+
+    .btn--ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-1px);
+    }
+
+    /* Terminal */
+    .terminal {
+      background: var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -20px rgba(11, 26, 35, 0.35);
+    }
+
+    .terminal__bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      background: var(--ink-soft);
+      border-bottom: 1px solid var(--ink-line);
+    }
+
+    .terminal__bar .tdot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .tdot--r {
+      background: #C1573A;
+    }
+
+    .tdot--y {
+      background: #C79A3C;
+    }
+
+    .tdot--g {
+      background: #4FA985;
+    }
+
+    .terminal__title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-paper-muted);
+      margin-left: 6px;
+    }
+
+    .terminal__body {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.9;
+      padding: 22px 20px 26px;
+      color: var(--text-paper);
+      min-height: 230px;
+    }
+
+    .terminal__body .prompt {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    .terminal__body .out {
+      color: var(--text-paper-muted);
+    }
+
+    .terminal__body .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: var(--gold);
+      animation: blink 1s steps(1) infinite;
+      vertical-align: -2px;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+   TICKER
+   ============================================================ */
+    .ticker {
+      background: var(--ink);
+      border-top: 1px solid var(--ink-line);
+      border-bottom: 1px solid var(--ink-line);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 14px 0;
+    }
+
+    .ticker__track {
+      display: inline-flex;
+      animation: ticker 38s linear infinite;
+    }
+
+    .ticker:hover .ticker__track {
+      animation-play-state: paused;
+    }
+
+    .ticker__item {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      color: var(--text-paper-muted);
+      padding: 0 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ticker__item::before {
+      content: "◆";
+      color: var(--gold);
+      font-size: 8px;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ============================================================
+   PROFIL
+   ============================================================ */
+    .profil__grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width:900px) {
+      .profil__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profil__body p {
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 600px;
+    }
+
+    .profil__body strong {
+      color: var(--text-ink);
+      font-weight: 600;
+    }
+
+    .profil__portrait {
+      position: relative;
+    }
+
+    .profil__portrait img {
+      filter: grayscale(0.05);
+      border: 1px solid var(--paper-line);
+    }
+
+    .profil__portrait::after {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: -14px;
+      bottom: -14px;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    @media (max-width:640px) {
+      .stat-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-row .num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--gold-dim);
+    }
+
+    .stat-row .lbl {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+   COMPÉTENCES
+   ============================================================ */
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--paper-line);
+      border: 1px solid var(--paper-line);
+    }
+
+    @media (max-width:800px) {
+      .skills__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-col {
+      background: var(--paper);
+      padding: 28px 26px;
+    }
+
+    .skill-col__head {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--gold-dim);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .skill-col ul {
+      list-style: none;
+    }
+
+    .skill-col li {
+      font-size: 14.5px;
+      padding: 7px 0;
+      color: var(--text-ink);
+      border-bottom: 1px dashed var(--paper-line);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .skill-col li:last-child {
+      border-bottom: none;
+    }
+
+    .skill-col li span.tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+   PROJETS — directory listing
+   ============================================================ */
+    .dir-head {
+      display: grid;
+      grid-template-columns: 2.1fr 1.6fr 1fr;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 20px 10px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    @media (max-width:700px) {
+      .dir-head {
+        display: none;
+      }
+    }
+
+    .proj {
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .proj summary {
+      cursor: pointer;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 2.1fr 1.6fr 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px;
+      transition: background .15s ease;
+    }
+
+    .proj summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .proj summary:hover {
+      background: rgba(199, 154, 60, 0.07);
+    }
+
+    @media (max-width:700px) {
+      .proj summary {
+        grid-template-columns: 1fr auto;
+      }
+
+      .proj summary .col-stack {
+        display: none;
+      }
+    }
+
+    .proj__name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proj__name .arrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--gold-dim);
+      transition: transform .2s ease;
+    }
+
+    .proj[open] .arrow {
+      transform: rotate(90deg);
+    }
+
+    .proj__type {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .col-stack {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      justify-self: end;
+    }
+
+    .status .sdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .status--live .sdot {
+      background: var(--green);
+    }
+
+    .status--wip .sdot {
+      background: var(--gold);
+    }
+
+    .status--concept .sdot {
+      background: var(--text-muted);
+    }
+
+    .proj__panel {
+      padding: 0 20px 28px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 32px;
+    }
+
+    @media (max-width:700px) {
+      .proj__panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .proj__panel p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 600px;
+    }
+
+    .proj__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+    }
+
+    .proj__tags span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--paper-line);
+      padding: 5px 10px;
+      color: var(--text-muted);
+      height: fit-content;
+    }
+
+    /* ============================================================
+   EXPÉRIENCE — ledger
+   ============================================================ */
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    @media (max-width:640px) {
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .ledger-row:first-child {
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .ledger-row .date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--gold-dim);
+      padding-top: 3px;
+    }
+
+    .ledger-row h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .ledger-row .org {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ledger-row p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    /* ============================================================
+   CONTACT
+   ============================================================ */
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 56px;
+      align-items: end;
+    }
+
+    @media (max-width:800px) {
+      .contact__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact h2 {
+      font-size: clamp(30px, 4.6vw, 54px);
+      color: var(--text-paper);
+      max-width: 560px;
+    }
+
+    .kv {
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--ink-line);
+    }
+
+    .kv-row .k {
+      color: var(--text-paper-muted);
+    }
+
+    .kv-row .v a {
+      color: var(--text-paper);
+      transition: color .15s ease;
+    }
+
+    .kv-row .v a:hover {
+      color: var(--gold);
+    }
+
+    /* ============================================================
+   FOOTER
+   ============================================================ */
+    footer {
+      background: var(--ink);
+      padding: 26px 0;
+      border-top: 1px solid var(--ink-line);
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-paper-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#top" class="nav__mark"><span class="dot"></span>DYESKY.DEV</a>
+      <div class="nav__links">
+        <a href="#profil">Profil</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav__cv" href="CV_Dyesky_Taguenang.pdf" target="_blank" rel="noopener">CV ↓</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================ HERO ============================================================ -->
+  <section id="top" data-theme="paper" class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <div class="eyebrow">$ cd ~/dyesky</div>
+          <h1>Je construis des<br>systèmes. <span class="accent">Je tiens<br>aussi les comptes.</span></h1>
+          <p class="hero__lede">
+            Ingénieur Full-Stack basé à Douala. Je conçois des applications mobiles et web, j'automatise
+            des workflows métiers — et je pilote en parallèle le département Comptabilité &amp; Fiscalité
+            d'un cabinet de conseil. Une double compétence rare, qui me permet de construire des outils
+            qui comprennent vraiment les contraintes financières et réglementaires du terrain.
+          </p>
+          <div class="hero__ctas">
+            <a href="#projets" class="btn btn--solid">Voir mes projets →</a>
+            <a href="#contact" class="btn btn--ghost">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="terminal reveal">
+          <div class="terminal__bar">
+            <span class="tdot tdot--r"></span><span class="tdot tdot--y"></span><span class="tdot tdot--g"></span>
+            <span class="terminal__title">dyesky@pms-conseils:~</span>
+          </div>
+          <div class="terminal__body" id="termBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ TICKER ============================================================ -->
+  <div class="ticker">
+    <div class="ticker__track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ============================================================ PROFIL ============================================================ -->
+  <section id="profil" data-theme="paper">
+    <div class="wrap">
+      <div class="eyebrow">$ cat profil.md</div>
+      <div class="profil__grid">
+        <div class="profil__body reveal">
+          <h2 class="section-title">Deux métiers, une seule rigueur.</h2>
+          <p>
+            Passionné par l'écosystème web et mobile depuis mes premières bases en génie logiciel à
+            l'<strong>IUC Douala</strong>, j'ai poussé cette passion en autodidacte intensif à partir de 2022 —
+            Flutter, React, Node.js, Firebase, Supabase — jusqu'à en faire mon métier.
+          </p>
+          <p>
+            Aujourd'hui, je pilote la <strong>stratégie numérique</strong> du cabinet <strong>PMS Conseils</strong> à
+            Douala : architecture des systèmes internes, développement d'outils sur mesure pour les clients,
+            sécurisation du parc informatique. En parallèle, je co-gère le <strong>département Comptabilité
+              &amp; Fiscalité</strong> — télédéclarations CEMAC, gestion de la paie, conseil fiscal aux PME.
+          </p>
+          <p>
+            Cette double casquette n'est pas un hasard : comprendre comment un chiffre remonte dans une
+            déclaration fiscale me rend meilleur pour concevoir le logiciel qui le calcule. En dehors du
+            travail, je m'intéresse aux marchés financiers, à la cybersécurité, et je produis du contenu
+            vidéo immersif autour du football.
+          </p>
+
+          <div class="stat-row">
+            <div>
+              <div class="num">2022</div>
+              <div class="lbl">DÉBUT AUTODIDACTE</div>
+            </div>
+            <div>
+              <div class="num">2</div>
+              <div class="lbl">DÉPARTEMENTS PILOTÉS</div>
+            </div>
+            <div>
+              <div class="num">6</div>
+              <div class="lbl">SYSTÈMES CONSTRUITS</div>
+            </div>
+            <div>
+              <div class="num">FR/EN</div>
+              <div class="lbl">LANGUES DE TRAVAIL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profil__portrait reveal">
+          <img src="dyesky.png" alt="Portrait de Dyesky Gabrel Taguenang Tadonken">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ COMPÉTENCES ============================================================ -->
+  <section id="competences" data-theme="paper">
+    <div class="wrap">
+      <div class="eyebrow">$ ls -la ~/competences</div>
+      <h2 class="section-title reveal">Trois répertoires, un seul profil.</h2>
+      <p class="lede reveal" style="margin-bottom:44px;">
+        Développeur, fiscaliste et amateur de sécurité offensive — chaque registre nourrit les deux autres.
+      </p>
+
+      <div class="skills__grid reveal">
+        <div class="skill-col">
+          <div class="skill-col__head">~/dev</div>
+          <ul>
+            <li>Flutter &amp; Dart <span class="tag">mobile</span></li>
+            <li>React.js / Next.js <span class="tag">web</span></li>
+            <li>Node.js / Express <span class="tag">backend</span></li>
+            <li>Firebase &amp; Supabase <span class="tag">backend</span></li>
+            <li>Python <span class="tag">scripts</span></li>
+            <li>PostgreSQL / MySQL <span class="tag">data</span></li>
+            <li>HTML5 &amp; CSS3 <span class="tag">certifié</span></li>
+            <li>Git &amp; GitHub <span class="tag">versioning</span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col__head">~/compta-fiscal</div>
+          <ul>
+            <li>Télédéclarations CEMAC <span class="tag">DSF/TVA/IS</span></li>
+            <li>Gestion de la paie <span class="tag">CNPS</span></li>
+            <li>Sage Comptabilité <span class="tag">logiciel</span></li>
+            <li>Ciel Compta <span class="tag">logiciel</span></li>
+            <li>EBP Paie <span class="tag">logiciel</span></li>
+            <li>Conseil fiscal PME <span class="tag">conseil</span></li>
+            <li>Bilans &amp; états financiers <span class="tag">reporting</span></li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col__head">~/securite</div>
+          <ul>
+            <li>Burp Suite <span class="tag">audit web</span></li>
+            <li>Sn1per / Nuclei <span class="tag">recon</span></li>
+            <li>Analyse sécurité mobile <span class="tag">Android</span></li>
+            <li>Tests d'intrusion applicatifs <span class="tag">pentest</span></li>
+            <li>Postman &amp; API REST <span class="tag">outils</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PROJETS ============================================================ -->
+  <section id="projets" data-theme="paper">
+    <div class="wrap">
+      <div class="eyebrow">$ ls -la ~/projets</div>
+      <h2 class="section-title reveal">Des systèmes, pas des maquettes.</h2>
+      <p class="lede reveal" style="margin-bottom:40px;">
+        Six projets, du prototype de recherche personnel à la mission de transformation digitale en
+        production. Cliquez pour ouvrir le détail.
+      </p>
+
+      <div class="dir-head">
+        <span>NOM</span><span>STACK</span><span style="text-align:right;">STATUT</span>
+      </div>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>DTMS — Douala Transportation Mgmt System</div>
+            <div class="proj__type">Projet personnel — architecture &amp; développement complet</div>
+          </div>
+          <div class="col-stack">Flutter · Supabase · NotchPay</div>
+          <div class="status status--wip"><span class="sdot"></span>En développement</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Une plateforme complète de réservation de transport urbain pensée pour Douala : réservation
+            par les usagers, y compris en mode anonyme sans création de compte, gestion fine des rôles
+            (passager, chauffeur, opérateur), intégration du paiement mobile via NotchPay, et un backend
+            Supabase pour la synchronisation des données en temps réel. Le cahier des charges couvre
+            l'ensemble du système, du schéma de base de données jusqu'au flux de paiement.
+          </p>
+          <div class="proj__tags">
+            <span>Flutter</span><span>Dart</span><span>Supabase</span><span>NotchPay</span><span>Rôles multiples</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>NEXUS — Agent de trading autonome</div>
+            <div class="proj__type">Recherche &amp; développement personnel</div>
+          </div>
+          <div class="col-stack">Python · MetaTrader 5</div>
+          <div class="status status--wip"><span class="sdot"></span>Prototype avancé</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Un système de trading algorithmique pour MT5, construit autour d'une architecture à plusieurs
+            « cerveaux » qui votent avant chaque décision : chaque module analyse le marché sous un angle
+            différent (tendance, volatilité, risque), et une couche de consensus arbitre la position finale.
+            L'objectif est de réduire le biais d'un modèle de décision unique.
+          </p>
+          <div class="proj__tags">
+            <span>Python</span><span>MT5</span><span>Multi-agents</span><span>Forex</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>APOLLO — Agent de prospection freelance</div>
+            <div class="proj__type">Outil d'automatisation personnel</div>
+          </div>
+          <div class="col-stack">Python · APIs freelance</div>
+          <div class="status status--concept"><span class="sdot"></span>En conception</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Un agent conçu pour surveiller les plateformes freelance (Upwork, Fiverr, Malt) et préparer des
+            propositions ciblées à partir de l'analyse du brief client, avec un système de scoring pour
+            prioriser les opportunités les plus pertinentes.
+          </p>
+          <div class="proj__tags">
+            <span>Python</span><span>Automatisation</span><span>Scoring</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>HERMES — Agent de contenu automatisé</div>
+            <div class="proj__type">Outil d'automatisation personnel</div>
+          </div>
+          <div class="col-stack">Python · APIs de contenu</div>
+          <div class="status status--concept"><span class="sdot"></span>En conception</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Un pipeline qui génère et publie du contenu de façon autonome pour des sites monétisés à la
+            publicité, de la recherche de sujet jusqu'à la mise en ligne, avec un contrôle qualité avant
+            publication.
+          </p>
+          <div class="proj__tags">
+            <span>Python</span><span>Automatisation</span><span>Contenu</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>Réservation hôtelière &amp; paiement mobile</div>
+            <div class="proj__type">Projet client (freelance)</div>
+          </div>
+          <div class="col-stack">Web · Mobile Money</div>
+          <div class="status status--concept"><span class="sdot"></span>Cadrage terminé</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Spécification et architecture d'un site de réservation pour un établissement camerounais, avec
+            intégration des moyens de paiement mobile locaux (Mobile Money, Orange Money) pour fluidifier
+            la réservation à distance sans friction bancaire.
+          </p>
+          <div class="proj__tags">
+            <span>Web</span><span>Mobile Money</span><span>Orange Money</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj reveal">
+        <summary>
+          <div>
+            <div class="proj__name"><span class="arrow">▸</span>Transformation digitale — PMS Conseils</div>
+            <div class="proj__type">Mission interne</div>
+          </div>
+          <div class="col-stack">Outils métiers · Sécurité</div>
+          <div class="status status--live"><span class="sdot"></span>En production</div>
+        </summary>
+        <div class="proj__panel">
+          <p>
+            Pilotage de la digitalisation du cabinet : déploiement d'outils de gestion, automatisation des
+            workflows de reporting fiscal et comptable, sécurisation du parc informatique et formation des
+            équipes aux nouveaux outils.
+          </p>
+          <div class="proj__tags">
+            <span>IT interne</span><span>Automatisation</span><span>Sécurité</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================================ EXPÉRIENCE ============================================================ -->
+  <section id="experience" data-theme="paper">
+    <div class="wrap">
+      <div class="eyebrow">$ cat parcours.log</div>
+      <h2 class="section-title reveal">Parcours.</h2>
+
+      <div class="reveal">
+        <div class="ledger-row">
+          <div class="date">FÉV. 2026 — PRÉSENT</div>
+          <div>
+            <h3>Responsable Département Informatique &amp; Projets</h3>
+            <div class="org">PMS Conseils · Douala</div>
+            <p>Architecture des systèmes internes, développement d'applications clients, automatisation
+              de workflows, sécurité du parc informatique.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div class="date">FÉV. 2026 — PRÉSENT</div>
+          <div>
+            <h3>Co-responsable Département Comptabilité &amp; Fiscalité</h3>
+            <div class="org">PMS Conseils · Douala</div>
+            <p>Télédéclarations CEMAC (DSF, TVA, IS, IGA, patente), gestion de la paie et CNPS, conseil
+              fiscal aux PME clientes.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div class="date">2023 — 2024</div>
+          <div>
+            <h3>Télé-Conseiller</h3>
+            <div class="org">Sureway Technology SARL · Douala</div>
+            <p>Support client en temps réel, résolution de problèmes sous pression, suivi rigoureux des dossiers.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div class="date">2022 — PRÉSENT</div>
+          <div>
+            <h3>Formation continue autodidacte</h3>
+            <div class="org">Flutter · React · Node.js · Python</div>
+            <p>Spécialisation intensive en développement mobile et web via documentation officielle et cours en ligne.
+            </p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div class="date">2022 — 2023</div>
+          <div>
+            <h3>BTS / 1ère année Génie Logiciel</h3>
+            <div class="org">IUC Douala</div>
+            <p>Algorithmique, architecture logicielle, systèmes informatiques, développement web.</p>
+          </div>
+        </div>
+        <div class="ledger-row">
+          <div class="date">2021</div>
+          <div>
+            <h3>Baccalauréat Série D</h3>
+            <div class="org">Lycée de Makèpè</div>
+            <p>Filière scientifique — Mathématiques &amp; Sciences de la Vie et de la Terre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONTACT ============================================================ -->
+  <section id="contact" data-theme="ink" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">$ mail --compose</div>
+      <div class="contact__grid">
+        <h2 class="reveal">Construisons quelque<br>chose de solide.</h2>
+        <div class="kv reveal">
+          <div class="kv-row"><span class="k">EMAIL</span><span class="v"><a
+                href="mailto:dgeskytaguenang@gmail.com">dgeskytaguenang@gmail.com</a></span></div>
+          <div class="kv-row"><span class="k">TÉL / WHATSAPP</span><span class="v"><a href="https://wa.me/237659605092"
+                target="_blank" rel="noopener">+237 659 60 50 92</a></span></div>
+          <div class="kv-row"><span class="k">LOCALISATION</span><span class="v">Douala, Cameroun</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Dyesky Gabrel Taguenang Tadonken</span>
+      <span>Douala, Cameroun</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Typing effect in hero terminal ----
+    const termBody = document.getElementById('termBody');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const lines = [
+      { cmd: 'whoami' },
+      { out: 'Dyesky Gabrel Taguenang Tadonken' },
+      { cmd: 'cat role.txt' },
+      { out: 'Responsable IT & Projets — PMS Conseils' },
+      { out: 'Co-responsable Comptabilité & Fiscalité — PMS Conseils' },
+      { cmd: 'pwd --location' },
+      { out: 'Douala, Cameroun' },
+    ];
+
+    function renderStatic() {
+      termBody.innerHTML = lines.map(l =>
+        l.cmd
+          ? `<div><span class="prompt">$</span>${l.cmd}</div>`
+          : `<div class="out">${l.out}</div>`
+      ).join('') + '<div><span class="prompt">$</span><span class="cursor"></span></div>';
+    }
+
+    function typeSequence() {
+      let i = 0;
+      function next() {
+        if (i >= lines.length) {
+          termBody.insertAdjacentHTML('beforeend', '<div><span class="prompt">$</span><span class="cursor"></span></div>');
+          return;
+        }
+        const l = lines[i];
+        const row = document.createElement('div');
+        termBody.appendChild(row);
+        if (l.cmd) {
+          row.innerHTML = '<span class="prompt">$</span><span class="txt"></span>';
+          const txt = row.querySelector('.txt');
+          let c = 0;
+          const iv = setInterval(() => {
+            txt.textContent += l.cmd[c];
+            c++;
+            if (c >= l.cmd.length) { clearInterval(iv); i++; setTimeout(next, 220); }
+          }, 28);
+        } else {
+          row.className = 'out';
+          row.textContent = l.out;
+          i++;
+          setTimeout(next, 260);
+        }
+      }
+      next();
+    }
+
+    if (reduceMotion) { renderStatic(); } else { typeSequence(); }
+
+    // ---- Ticker content ----
+    const tickerItems = [
+      'DTMS — FLUTTER · SUPABASE · NOTCHPAY',
+      'PMS CONSEILS — DSF · TVA · IS · CNPS',
+      'NEXUS — AGENT DE TRADING MULTI-CERVEAU',
+      'APOLLO — AUTOMATISATION FREELANCE',
+      'DOUALA, CAMEROUN',
+      'SÉCURITÉ MOBILE — BURP SUITE · SN1PER',
+    ];
+    const track = document.getElementById('tickerTrack');
+    const doubled = [...tickerItems, ...tickerItems];
+    track.innerHTML = doubled.map(t => `<span class="ticker__item">${t}</span>`).join('');
+
+    // ---- Scroll reveal ----
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+
+</body>
+
+</html>
